@@ -1,6 +1,6 @@
 # UserBaseRestService.getUserInfo
 
-> 实现类：`src/main/java/com/github/acnxo/ylmf/open/service/impl/UserBaseRestService.java`
+> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UserBaseRestService.java`
 
 ## 方法签名
 
@@ -19,7 +19,7 @@ public ProApiResponse<GetUserInfoRo> getUserInfo(GetUserInfoRi input)
 
 ## 请求参数
 
-入参类：`com.github.acnxo.ylmf.open.rio.GetUserInfoRi`（普通类，`@Data`，提供无参/全参构造器）
+入参类：`io.github.cnxnc.sdk.ylmf.rio.GetUserInfoRi`（普通类，`@Data`，提供无参/全参构造器）
 
 | 入参字段 | 访问方法 | 是否必须 | 说明 |
 |---|---|---|---|
@@ -35,7 +35,7 @@ public ProApiResponse<GetUserInfoRo> getUserInfo(GetUserInfoRi input)
 
 ## 返回数据
 
-`ProApiResponse<GetUserInfoRo>`（`com.github.acnxo.ylmf.open.rio.GetUserInfoRo`）
+`ProApiResponse<GetUserInfoRo>`（`io.github.cnxnc.sdk.ylmf.rio.GetUserInfoRo`）
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|

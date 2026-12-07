@@ -8,7 +8,7 @@
         - UUF_UNUSED_FIELD / URF_UNREAD_FIELD：字段由反射或调用方使用
     -->
     <Match>
-        <Package name="~com\.github\.acnxo\.ylmf\.open\.(dto|context|model|rio)(\..*)?"/>
+        <Package name="~io\.github\.cnxnc\.sdk\.ylmf\.(dto|context|model|rio)(\..*)?"/>
         <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,UUF_UNUSED_FIELD,URF_UNREAD_FIELD"/>
     </Match>
 </FindBugsFilter>

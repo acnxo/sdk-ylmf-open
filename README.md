@@ -5,7 +5,7 @@
 ## 技术栈
 
 - Java 21
-- Maven（groupId: `com.github.acnxo` / artifactId: `sdk-ylmf-open`）
+- Maven（groupId: `io.github.acnxo` / artifactId: `sdk-ylmf-open`）
 - JUnit 6（junit-jupiter）
 - Jackson 3（`tools.jackson.core:jackson-databind`）+ Jackson 2 注解（DTO 映射）
 - Lombok（DTO / 请求响应对象样板代码）
@@ -13,7 +13,7 @@
 
 ## 功能模块
 
-根包：`com.github.acnxo.ylmf.open`
+根包：`io.github.cnxnc.sdk.ylmf`
 
 | 包 | 职责 |
 |----|------|
@@ -32,17 +32,17 @@
 
 ```xml
 <dependency>
-    <groupId>com.github.acnxo</groupId>
+    <groupId>io.github.acnxo</groupId>
     <artifactId>sdk-ylmf-open</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.1</version>
 </dependency>
 ```
 
 ## 使用
 
 ```java
-// 根包：com.github.acnxo.ylmf.open
-import com.github.acnxo.ylmf.open.YlmfOpenClient;
+// 根包：io.github.cnxnc.sdk.ylmf
+import io.github.cnxnc.sdk.ylmf.YlmfOpenClient;
 
 System.out.println(YlmfOpenClient.VERSION);
 ```

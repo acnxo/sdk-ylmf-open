@@ -1,6 +1,6 @@
 # AuthBaseRestService.refreshToken
 
-> 实现类：`src/main/java/com/github/acnxo/ylmf/open/service/impl/AuthBaseRestService.java`
+> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/AuthBaseRestService.java`
 
 ## 方法签名
 
@@ -19,7 +19,7 @@ public PassportApiResponse<YlmfToken> refreshToken(RefreshTokenRi refreshTokenRi
 
 ## 请求参数
 
-入参类：`com.github.acnxo.ylmf.open.rio.RefreshTokenRi`
+入参类：`io.github.cnxnc.sdk.ylmf.rio.RefreshTokenRi`
 
 | 入参字段 | 访问方法 | 是否必须 | 说明 |
 |---|---|---|---|
@@ -39,7 +39,7 @@ public PassportApiResponse<YlmfToken> refreshToken(RefreshTokenRi refreshTokenRi
 
 ## 返回数据
 
-`PassportApiResponse<YlmfToken>`（`com.github.acnxo.ylmf.open.model.PassportApiResponse`）
+`PassportApiResponse<YlmfToken>`（`io.github.cnxnc.sdk.ylmf.model.PassportApiResponse`）
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
@@ -48,7 +48,7 @@ public PassportApiResponse<YlmfToken> refreshToken(RefreshTokenRi refreshTokenRi
 | message | String | 异常信息 |
 | data | YlmfToken | 新的 token 信息 |
 
-`YlmfToken`（`com.github.acnxo.ylmf.open.model.YlmfToken`）：
+`YlmfToken`（`io.github.cnxnc.sdk.ylmf.model.YlmfToken`）：
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|

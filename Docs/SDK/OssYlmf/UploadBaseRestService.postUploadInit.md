@@ -1,6 +1,6 @@
 # UploadBaseRestService.postUploadInit
 
-> 实现类：`src/main/java/com/github/acnxo/ylmf/open/service/impl/UploadBaseRestService.java`
+> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UploadBaseRestService.java`
 
 ## 方法签名
 
@@ -19,7 +19,7 @@ public ProApiResponse<UploadInitRi> postUploadInit(PostUploadInitRi input)
 
 ## 请求参数
 
-入参类：`com.github.acnxo.ylmf.open.rio.PostUploadInitRi`（普通类，提供全参构造器）
+入参类：`io.github.cnxnc.sdk.ylmf.rio.PostUploadInitRi`（普通类，提供全参构造器）
 
 | 入参字段 | 访问方法 | 说明 |
 |---|---|---|
@@ -50,11 +50,11 @@ public ProApiResponse<UploadInitRi> postUploadInit(PostUploadInitRi input)
 
 > 二次请求（`ufm.getIdx() == 2`）时额外携带 pick_code / sign_key / sign_val，用于二次认证。
 >
-> 表单键名常量定义于 `com.github.acnxo.ylmf.open.c.YlmfConst`。
+> 表单键名常量定义于 `io.github.cnxnc.sdk.ylmf.c.YlmfConst`。
 
 ## 返回数据
 
-`ProApiResponse<UploadInitRi>`（`com.github.acnxo.ylmf.open.rio.UploadInitRi`）
+`ProApiResponse<UploadInitRi>`（`io.github.cnxnc.sdk.ylmf.rio.UploadInitRi`）
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|

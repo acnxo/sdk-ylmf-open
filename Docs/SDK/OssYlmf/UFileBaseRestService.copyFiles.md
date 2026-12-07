@@ -1,6 +1,6 @@
 # UFileBaseRestService.copyFiles
 
-> 实现类：`src/main/java/com/github/acnxo/ylmf/open/service/impl/UFileBaseRestService.java`
+> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UFileBaseRestService.java`
 
 ## 方法签名
 
@@ -19,7 +19,7 @@ public ProApiResponse<List<Object>> copyFiles(CopyFilesRi input)
 
 ## 请求参数
 
-入参类：`com.github.acnxo.ylmf.open.rio.CopyFilesRi`（普通类，`@Data`，提供无参/全参构造器）
+入参类：`io.github.cnxnc.sdk.ylmf.rio.CopyFilesRi`（普通类，`@Data`，提供无参/全参构造器）
 
 | 入参字段 | Body 参数 | 是否必须 | 说明 |
 |---|---|---|---|
