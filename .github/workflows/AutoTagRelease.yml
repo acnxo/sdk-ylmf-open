@@ -1,0 +1,129 @@
+name: AutoTagRelease
+
+# 发版自动化：当「发版 PR（dev → main，标题 Release:V<版本号>）」被合并后，
+# 自动从 pom.xml 读取版本、校验与 PR 标题一致、创建并推送 annotated tag v<版本号>，
+# 再显式触发 PublishGitHubPackages 完成 Maven 包发布。
+#
+# 为什么需要显式触发发布：GitHub 规定用 GITHUB_TOKEN 推送 tag 产生的事件
+# 不会再触发新的 workflow run（防止递归），因此 tag 推送不会自动拉起发布工作流，
+# 这里改用 workflow_dispatch（gh workflow run）显式触发。
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - main
+
+concurrency:
+  group: auto-tag-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  # 显式触发 PublishGitHubPackages 需要 actions: write
+  actions: write
+
+jobs:
+  tag-release:
+    name: AutoTagRelease
+    # 仅处理「已合并 + 目标是 main + 标题符合 Release:V<版本号>」的 PR
+    if: |
+      github.event.pull_request.merged == true
+      && startsWith(github.event.pull_request.title, 'Release:V')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: CheckoutMain
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          # 需要完整历史与 tag，用于判断 tag 是否已存在
+          fetch-depth: 0
+
+      - name: ResolveAndValidateVersion
+        id: version
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+
+          # Release:V0.1.2 → 0.1.2
+          TAG_VERSION="${PR_TITLE#Release:V}"
+          if [ -z "$TAG_VERSION" ] || [ "$TAG_VERSION" = "$PR_TITLE" ]; then
+            echo "::error::无法从 PR 标题解析版本号：$PR_TITLE"
+            exit 1
+          fi
+
+          POM_VERSION=$(python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ns = {'m': 'http://maven.apache.org/POM/4.0.0'}
+          print(ET.parse('pom.xml').getroot().find('m:version', ns).text.strip())
+          PY
+          )
+
+          if [ "$TAG_VERSION" != "$POM_VERSION" ]; then
+            echo "::error::PR 标题版本（$TAG_VERSION）与 pom.xml 版本（$POM_VERSION）不一致"
+            exit 1
+          fi
+
+          echo "version=$TAG_VERSION" >> "$GITHUB_OUTPUT"
+          echo "待发布版本：$TAG_VERSION"
+
+      - name: CheckExistingTag
+        id: check
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --tags origin "refs/tags/v${VERSION}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::tag v${VERSION} 已存在，跳过自动打 tag 与发布触发（版本号不可复用）"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: CreateAndPushTag
+        if: steps.check.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag -a "v${VERSION}" -m "Release:V${VERSION}"
+          git push origin "v${VERSION}"
+
+      - name: TriggerPublishWorkflow
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          # GITHUB_TOKEN 推送 tag 不会触发其他 workflow，这里显式触发发布
+          gh workflow run PublishGitHubPackages.yml \
+            --ref main \
+            -f version="${VERSION}"
+          echo "已触发 PublishGitHubPackages，版本：${VERSION}"
+
+      - name: Summary
+        if: always()
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG_EXISTS: ${{ steps.check.outputs.exists }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "## 自动发版：${VERSION}"
+            echo ""
+            echo "- 发版 PR：#${PR_NUMBER} \`${PR_TITLE}\`"
+            echo "- 版本来源：\`pom.xml\`（已与 PR 标题校验一致）"
+            echo "- tag：\`v${VERSION}\`"
+            if [ "${TAG_EXISTS}" = "true" ]; then
+              echo "- 结果：tag 已存在，本次跳过打 tag 与发布触发"
+            else
+              echo "- 结果：${{ job.status }}（tag 已推送，发布工作流已触发）"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
