@@ -1,0 +1,119 @@
+name: PublishGitHubPackages
+
+# 将 SDK 发布到 GitHub Packages（Maven Registry）
+#   push tag v*       → 以 tag 版本（去掉前缀 v）发布正式版
+#   workflow_dispatch → 手动指定版本；可勾选发布 SNAPSHOT
+#
+# 包地址：https://maven.pkg.github.com/acnxo/sdk-ylmf-open
+# 认证由 actions/setup-java 写入 ~/.m2/settings.xml（server id = github），
+# 对应的 distributionManagement 见 pom.xml 中的 github-packages profile。
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '发布版本号（留空则沿用 pom.xml 中的版本；勾选 SNAPSHOT 时会自动补 -SNAPSHOT）'
+        required: false
+        type: string
+      snapshot:
+        description: '是否发布为 SNAPSHOT'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: publish-github-packages-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # 发布包必须授予 packages: write，否则 GITHUB_TOKEN 无权写入 Maven Registry
+  packages: write
+
+jobs:
+  publish:
+    name: PublishGitHubPackages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: CheckoutCode
+        uses: actions/checkout@v7
+
+      - name: SetupJava
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+          # 生成的 settings.xml 中 server id 与 pom 的 distributionManagement 一致
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+
+      # 版本来源优先级：手动输入 > tag 名 > pom.xml
+      - name: ResolveVersion
+        id: version
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          INPUT_SNAPSHOT: ${{ github.event.inputs.snapshot }}
+        run: |
+          set -euo pipefail
+
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            VERSION="${INPUT_VERSION:-}"
+            SNAPSHOT="${INPUT_SNAPSHOT:-false}"
+          else
+            # tag 触发：v0.0.2 → 0.0.2
+            VERSION="${GITHUB_REF_NAME#v}"
+            SNAPSHOT=false
+          fi
+
+          if [ -z "$VERSION" ]; then
+            VERSION=$(python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ns = {'m': 'http://maven.apache.org/POM/4.0.0'}
+          print(ET.parse('pom.xml').getroot().find('m:version', ns).text.strip())
+          PY
+            )
+          fi
+
+          # 勾选了 SNAPSHOT 但版本未带后缀时补齐后缀，否则 Maven 会发到 release 仓库
+          if [ "$SNAPSHOT" = "true" ] && [ "${VERSION%-SNAPSHOT}" = "$VERSION" ]; then
+            VERSION="${VERSION}-SNAPSHOT"
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "发布版本：$VERSION"
+
+      - name: SetProjectVersion
+        run: |
+          mvn -B versions:set \
+            -DnewVersion="${{ steps.version.outputs.version }}" \
+            -DgenerateBackupPoms=false \
+            --no-transfer-progress
+
+      - name: DeployToGitHubPackages
+        env:
+          # settings.xml 中的密码占位符引用该环境变量
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mvn -B deploy \
+            -P github-packages \
+            -DskipTests \
+            --no-transfer-progress
+
+      - name: PublishSummary
+        if: always()
+        run: |
+          {
+            echo "## GitHub Packages 发布：${{ steps.version.outputs.version }}"
+            echo ""
+            echo "- 仓库：\`${{ github.repository }}\`"
+            echo "- 版本：\`${{ steps.version.outputs.version }}\`"
+            echo "- 触发方式：\`${{ github.event_name }}\`（\`${{ github.ref_name }}\`）"
+            echo "- 坐标：\`io.github.acnxo:sdk-ylmf-open:${{ steps.version.outputs.version }}\`"
+            echo "- 结果：${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"
