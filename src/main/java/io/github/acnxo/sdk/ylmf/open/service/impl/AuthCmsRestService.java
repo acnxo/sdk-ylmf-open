@@ -47,6 +47,8 @@ public class AuthCmsRestService {
      * @param codeVerifier PKCE 校验用的 code_verifier（当前接口不使用）
      * @param codeChallenge PKCE 校验用的 code_challenge
      * @return 二维码信息
+     * <p>包装方法：内部委托到同名 Ri 入参方法，保留用于渐进式迁移，计划在后续版本移除。</p>
+     *
      * @deprecated 请改用 {@link #authDeviceCode(AuthDeviceCodeRi)}，便于后续增减参数时不必改动方法签名
      */
     @Deprecated(since = "0.0.1", forRemoval = true)
@@ -110,6 +112,8 @@ public class AuthCmsRestService {
      * @param time 请求时间戳（秒）
      * @param sign 签名
      * @return 二维码扫描状态
+     * <p>包装方法：内部委托到同名 Ri 入参方法，保留用于渐进式迁移，计划在后续版本移除。</p>
+     *
      * @deprecated 请改用 {@link #getQRCodeStatus(GetQRCodeStatusRi)}，便于后续增减参数时不必改动方法签名
      */
     @Deprecated(since = "0.0.1", forRemoval = true)
@@ -143,6 +147,8 @@ public class AuthCmsRestService {
      * @param uid 二维码唯一标识
      * @param codeVerifier PKCE 校验用的 code_verifier
      * @return Token 信息
+     * <p>包装方法：内部委托到同名 Ri 入参方法，保留用于渐进式迁移，计划在后续版本移除。</p>
+     *
      * @deprecated 请改用 {@link #deviceCodeToToken(DeviceCodeToTokenRi)}，便于后续增减参数时不必改动方法签名
      */
     @Deprecated(since = "0.0.1", forRemoval = true)
@@ -182,6 +188,8 @@ public class AuthCmsRestService {
      * @param grantType 授权类型
      * @param redirectUri 回调地址
      * @return Token 信息
+     * <p>包装方法：内部委托到同名 Ri 入参方法，保留用于渐进式迁移，计划在后续版本移除。</p>
+     *
      * @deprecated 请改用 {@link #authCodeToToken(AuthCodeToTokenRi)}，便于后续增减参数时不必改动方法签名
      */
     @Deprecated(since = "0.0.1", forRemoval = true)
