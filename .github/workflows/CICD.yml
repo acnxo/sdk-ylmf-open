@@ -121,7 +121,7 @@ jobs:
         run: mvn -B spotbugs:check --no-transfer-progress
 
       - name: RunDependencyAnalysis
-        run: mvn -B org.apache.maven.plugins:maven-dependency-plugin:3.7.1:analyze --no-transfer-progress
+        run: mvn -B dependency:analyze --no-transfer-progress
         continue-on-error: true
 
   # ============================================================
