@@ -29,12 +29,18 @@
         <maven.compiler.target>21</maven.compiler.target>
 
         <!-- 依赖版本统一管理 -->
-        <autil.version>1.3.0</autil.version>
-        <json-jackson.version>1.3.0</json-jackson.version>
+        <autil.version>1.3.1</autil.version>
+        <json-core.version>1.3.1</json-core.version>
+        <json-jackson.version>1.3.1</json-jackson.version>
+        <jackson3.version>3.2.2</jackson3.version>
+        <jackson-annotations.version>2.22</jackson-annotations.version>
+        <lombok.version>1.18.48</lombok.version>
+        <jspecify.version>1.0.1</jspecify.version>
         <slf4j-api.version>2.0.17</slf4j-api.version>
         <junit.jupiter.version>6.1.3</junit.jupiter.version>
 
         <!-- 插件版本统一管理 -->
+        <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
         <spotbugs-maven-plugin.version>4.10.4.0</spotbugs-maven-plugin.version>
     </properties>
@@ -47,11 +53,47 @@
             <version>${autil.version}</version>
         </dependency>
 
-        <!-- ACANX JSON 序列化工具库 -->
+        <!-- ACANX JSON 序列化工具库（JSONUtil / JSONConfig） -->
+        <dependency>
+            <groupId>com.acanx.util</groupId>
+            <artifactId>json-core</artifactId>
+            <version>${json-core.version}</version>
+        </dependency>
+
+        <!-- ACANX JSON 序列化工具库（Jackson 实现，含 Jackson 3 Provider） -->
         <dependency>
             <groupId>com.acanx.util</groupId>
             <artifactId>json-jackson</artifactId>
             <version>${json-jackson.version}</version>
+        </dependency>
+
+        <!-- Jackson 3：SerializationUtil 直接使用的 JsonMapper -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson3.version}</version>
+        </dependency>
+
+        <!-- Jackson 2 注解：DTO 的 @JsonProperty / @JsonPropertyOrder 映射 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>${jackson-annotations.version}</version>
+        </dependency>
+
+        <!-- Lombok：DTO / 请求响应对象的样板代码生成 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- 空值注解（JSpecify） -->
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+            <version>${jspecify.version}</version>
         </dependency>
 
         <!-- 日志门面 -->
@@ -72,6 +114,21 @@
 
     <build>
         <plugins>
+            <!-- 显式声明 Lombok 注解处理器：JDK 23+ 默认不再隐式扫描 classpath 上的处理器 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -82,6 +139,9 @@
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
                 <version>${spotbugs-maven-plugin.version}</version>
+                <configuration>
+                    <excludeFilterFile>config/spotbugs-exclude.xml</excludeFilterFile>
+                </configuration>
             </plugin>
         </plugins>
     </build>

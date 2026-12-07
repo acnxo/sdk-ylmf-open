@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!--
+        数据载体类（dto / context / model / rio）用于承载 JSON 映射结果与会话上下文，
+        getter / setter（多为 Lombok @Data 生成）按引用传递是设计所需，不做防御性拷贝；
+        字段是否被读写取决于 Jackson 映射与调用方，静态分析无法判定，故排除以下规则：
+        - EI_EXPOSE_REP / EI_EXPOSE_REP2：可变对象引用暴露
+        - UUF_UNUSED_FIELD / URF_UNREAD_FIELD：字段由反射或调用方使用
+    -->
+    <Match>
+        <Package name="~com\.github\.acnxo\.ylmf\.open\.(dto|context|model|rio)(\..*)?"/>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,UUF_UNUSED_FIELD,URF_UNREAD_FIELD"/>
+    </Match>
+</FindBugsFilter>
