@@ -1,6 +1,6 @@
 # UFileBaseRestService.getFileDownloadUrl
 
-> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UFileBaseRestService.java`
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UFileBaseRestService.java`
 
 ## 方法签名
 
@@ -19,7 +19,7 @@ public ProApiResponse<GetFileDownloadUrlRo> getFileDownloadUrl(GetFileDownloadUr
 
 ## 请求参数
 
-入参类：`io.github.cnxnc.sdk.ylmf.rio.GetFileDownloadUrlRi`（普通类，`@Data`，提供无参/全参构造器）
+入参类：`io.github.acnxo.sdk.ylmf.open.rio.GetFileDownloadUrlRi`（普通类，`@Data`，提供无参/全参构造器）
 
 | 入参字段 | Body 参数 | 是否必须 | 说明 |
 |---|---|---|---|
@@ -41,7 +41,7 @@ public ProApiResponse<GetFileDownloadUrlRo> getFileDownloadUrl(GetFileDownloadUr
 
 ## 返回数据
 
-`ProApiResponse<GetFileDownloadUrlRo>`（`io.github.cnxnc.sdk.ylmf.rio.GetFileDownloadUrlRo`）
+`ProApiResponse<GetFileDownloadUrlRo>`（`io.github.acnxo.sdk.ylmf.open.rio.GetFileDownloadUrlRo`）
 
 | 字段 | 类型 | 说明 |
 |---|---|---|

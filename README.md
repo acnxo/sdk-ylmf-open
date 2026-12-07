@@ -13,7 +13,7 @@
 
 ## 功能模块
 
-根包：`io.github.cnxnc.sdk.ylmf`
+根包：`io.github.acnxo.sdk.ylmf.open`
 
 | 包 | 职责 |
 |----|------|
@@ -41,8 +41,8 @@
 ## 使用
 
 ```java
-// 根包：io.github.cnxnc.sdk.ylmf
-import io.github.cnxnc.sdk.ylmf.YlmfOpenClient;
+// 根包：io.github.acnxo.sdk.ylmf.open
+import io.github.acnxo.sdk.ylmf.open.YlmfOpenClient;
 
 System.out.println(YlmfOpenClient.VERSION);
 ```

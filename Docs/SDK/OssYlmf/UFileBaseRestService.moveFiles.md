@@ -1,6 +1,6 @@
 # UFileBaseRestService.moveFiles
 
-> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UFileBaseRestService.java`
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UFileBaseRestService.java`
 
 ## 方法签名
 
@@ -19,7 +19,7 @@ public ProApiResponse<Object> moveFiles(MoveFilesRi moveFilesRi)
 
 ## 请求参数
 
-入参类：`io.github.cnxnc.sdk.ylmf.rio.MoveFilesRi`
+入参类：`io.github.acnxo.sdk.ylmf.open.rio.MoveFilesRi`
 
 | 入参字段 | 访问方法 | Body 参数 | 是否必须 | 说明 |
 |---|---|---|---|---|

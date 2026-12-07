@@ -1,6 +1,6 @@
 # UFileBaseRestService.searchFile
 
-> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UFileBaseRestService.java`
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UFileBaseRestService.java`
 
 ## 方法签名
 
@@ -19,7 +19,7 @@ public ProApiResponse<SearchFileRo> searchFile(SearchFileRi input)
 
 ## 请求参数
 
-入参类：`io.github.cnxnc.sdk.ylmf.rio.SearchFileRi`（普通类，`@Data`，提供无参/全参构造器）
+入参类：`io.github.acnxo.sdk.ylmf.open.rio.SearchFileRi`（普通类，`@Data`，提供无参/全参构造器）
 
 | 入参字段 | Query 参数 | 是否必须 | 说明 |
 |---|---|---|---|
@@ -46,7 +46,7 @@ public ProApiResponse<SearchFileRo> searchFile(SearchFileRi input)
 
 ## 返回数据
 
-`ProApiResponse<SearchFileRo>`（`io.github.cnxnc.sdk.ylmf.rio.SearchFileRo`）
+`ProApiResponse<SearchFileRo>`（`io.github.acnxo.sdk.ylmf.open.rio.SearchFileRo`）
 
 | 字段 | 类型 | 说明 |
 |---|---|---|

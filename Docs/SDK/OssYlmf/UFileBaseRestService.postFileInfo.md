@@ -1,6 +1,6 @@
 # UFileBaseRestService.postFileInfo
 
-> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UFileBaseRestService.java`
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UFileBaseRestService.java`
 >
 > 获取文件(夹)详情的 **POST** 请求方式；GET 方式见 [UFileBaseRestService.getFileInfo](./UFileBaseRestService.getFileInfo.md)。
 
@@ -21,7 +21,7 @@ public ProApiResponse<GetFileInfoRo> postFileInfo(GetFileInfoRi input)
 
 ## 请求参数
 
-入参类：`io.github.cnxnc.sdk.ylmf.rio.GetFileInfoRi`（普通类，`@Data`，提供无参/全参构造器）
+入参类：`io.github.acnxo.sdk.ylmf.open.rio.GetFileInfoRi`（普通类，`@Data`，提供无参/全参构造器）
 
 | 入参字段 | 参数位置 | 是否必须 | 说明 |
 |---|---|---|---|

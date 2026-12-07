@@ -1,6 +1,6 @@
 # UFileBaseRestService.updateFile
 
-> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UFileBaseRestService.java`
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UFileBaseRestService.java`
 
 ## 方法签名
 
@@ -19,7 +19,7 @@ public ProApiResponse<UpdateFileRo> updateFile(UpdateFileRi input)
 
 ## 请求参数
 
-入参类：`io.github.cnxnc.sdk.ylmf.rio.UpdateFileRi`（普通类，`@Data`，提供无参/全参构造器）
+入参类：`io.github.acnxo.sdk.ylmf.open.rio.UpdateFileRi`（普通类，`@Data`，提供无参/全参构造器）
 
 | 入参字段 | Body 参数 | 是否必须 | 说明 |
 |---|---|---|---|
@@ -45,7 +45,7 @@ public ProApiResponse<UpdateFileRo> updateFile(UpdateFileRi input)
 
 ## 返回数据
 
-`ProApiResponse<UpdateFileRo>`（`io.github.cnxnc.sdk.ylmf.rio.UpdateFileRo`）
+`ProApiResponse<UpdateFileRo>`（`io.github.acnxo.sdk.ylmf.open.rio.UpdateFileRo`）
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|

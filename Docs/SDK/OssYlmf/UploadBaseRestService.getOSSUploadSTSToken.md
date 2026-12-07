@@ -1,6 +1,6 @@
 # UploadBaseRestService.getOSSUploadSTSToken
 
-> 实现类：`src/main/java/io/github/cnxnc/sdk/ylmf/service/impl/UploadBaseRestService.java`
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UploadBaseRestService.java`
 
 ## 方法签名
 
@@ -21,7 +21,7 @@ public static ProApiResponse<OssUploadSTSTokenDto> getOSSUploadSTSToken(GetUploa
 
 ## 请求参数
 
-入参类：`io.github.cnxnc.sdk.ylmf.rio.GetOSSUploadSTSTokenRi`
+入参类：`io.github.acnxo.sdk.ylmf.open.rio.GetOSSUploadSTSTokenRi`
 
 | 入参字段 | 访问方法 | 是否必须 | 说明 |
 |---|---|---|---|
@@ -37,7 +37,7 @@ public static ProApiResponse<OssUploadSTSTokenDto> getOSSUploadSTSToken(GetUploa
 
 ## 返回数据
 
-`ProApiResponse<OssUploadSTSTokenDto>`（`io.github.cnxnc.sdk.ylmf.rio.OssUploadSTSTokenRo`）
+`ProApiResponse<OssUploadSTSTokenDto>`（`io.github.acnxo.sdk.ylmf.open.rio.OssUploadSTSTokenRo`）
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|
