@@ -52,3 +52,7 @@ System.out.println(YlmfOpenClient.VERSION);
 - 项目文档：[Docs/README.md](Docs/README.md)
 - SDK 接口文档：[Docs/SDK/OssYlmf](Docs/SDK/OssYlmf)
 - 115网盘开放平台 OpenAPI 文档：https://www.yuque.com/115yun/open
+
+## 许可证
+
+本项目基于 [GNU General Public License v3.0](LICENSE) 发布。
