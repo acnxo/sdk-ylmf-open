@@ -263,7 +263,62 @@ io.github.acnxo:sdk-ylmf-open:<版本号>
 
 ---
 
-## 七、Agent（AI 编程代理）操作约定
+## 七、依赖与插件版本管理
+
+为让依赖自动升级通道（Dependabot / `versions:use-latest-versions`）能稳定识别与更新，
+所有第三方依赖与 Maven 插件版本必须**参数化集中管理**。
+
+### 7.1 硬约束
+
+1. 所有第三方依赖、Maven 插件的版本**只允许**写在 `<properties>` 中，
+   以 `<名称>.version` 形式命名（如 `autil.version`、`maven-javadoc-plugin.version`）；
+2. `<dependency>` 与 `<plugin>` 节点中**禁止出现字面版本号**，必须引用 `${xxx.version}`；
+3. 新增依赖时，必须同时在 `<properties>` 中声明版本属性，不得把版本直接写进依赖节点；
+4. 属性名必须以 `.version` 结尾——这是 `versions-maven-plugin` 与 Dependabot 识别版本的依据；
+5. 版本属性按「依赖版本 → 插件版本」分组排列，组内按字母序，便于核对与 review。
+
+> 例外（不属于第三方依赖版本）：本项目管理版本 `<version>`、`maven.compiler.source` / `maven.compiler.target`
+> （Java 语言级别）、`project.build.sourceEncoding` 等构建属性。
+
+### 7.2 正确 / 错误示例
+
+```xml
+<!-- 正确：版本集中在 properties，依赖只引用属性 -->
+<properties>
+    <autil.version>1.3.1</autil.version>
+    <maven-source-plugin.version>3.3.1</maven-source-plugin.version>
+</properties>
+
+<dependency>
+    <groupId>com.acanx.util</groupId>
+    <artifactId>autil-core</artifactId>
+    <version>${autil.version}</version>
+</dependency>
+
+<!-- 错误：依赖节点中写字面版本，自动升级工具无法统一更新与锁步 -->
+<dependency>
+    <groupId>com.acanx.util</groupId>
+    <artifactId>autil-core</artifactId>
+    <version>1.3.1</version>
+</dependency>
+```
+
+### 7.3 升级通道
+
+| 通道 | 行为 |
+| --- | --- |
+| Dependabot（`maven` / `github-actions`） | 每周日检查，向 `dependa` 提交升级 PR |
+| CICD `DependencyUpgrade` job | 每周日执行 `mvn versions:use-latest-versions`，属性化版本会被同步更新，PR 目标 `dependa` |
+| `AutoMergeDependencyUpgradeSuccessPR` | 升级 PR 的 CI 全绿后自动 squash 合并到 `dependa` |
+
+- `versions-maven-plugin`、`maven-dependency-plugin` 等工具插件的版本同样写在 `<properties>` 中，
+  CI 中直接使用短名命令（`mvn dependency:analyze`、`mvn versions:use-latest-versions`），
+  **不得在 workflow 里写死插件版本**；
+- 合并 `dependa → dev` 前，先本地（或 CI）确认升级后的构建与测试仍然通过。
+
+---
+
+## 八、Agent（AI 编程代理）操作约定
 
 1. **默认基线是 `dev`**：所有改动从 `origin/dev` 切分支，PR 目标写 `--base dev`。
 2. **绝不直接向 `main` 提交或推送**；对 `main` 的写入只能通过发版 PR。
@@ -278,13 +333,14 @@ io.github.acnxo:sdk-ylmf-open:<版本号>
 
 ---
 
-## 八、快速对照表
+## 九、快速对照表
 
 | 我想做… | 正确做法 |
 | --- | --- |
 | 写新功能 / 修 Bug | 从 `dev` 切 `feat/*`、`fix/*` → PR 到 `dev` |
 | 改文档 | 从 `dev` 切 `docs/*` → PR 到 `dev` |
 | 升级依赖 | 交给 Dependabot / Actions，PR 目标 `dependa` |
+| 新增第三方依赖 | 在 `<properties>` 声明 `<名称>.version`，依赖节点引用 `${名称.version}` |
 | 把依赖升级带进开发线 | 人工或 Agent 发起 `dependa → dev` 的 PR |
 | 发布新版本 | 先在 `dev` 更新版本号（普通 PR）→ 创建发版 PR `dev → main`，标题 `Release:V<版本号>` → **人工确认合并** → 工作流自动打 tag 并发布 |
 | 合并发版 PR | **仅人工**（Agent 不得自行合并） |

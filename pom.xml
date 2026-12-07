@@ -39,6 +39,8 @@
         <spotbugs-maven-plugin.version>4.10.4.0</spotbugs-maven-plugin.version>
         <maven-source-plugin.version>3.3.1</maven-source-plugin.version>
         <maven-javadoc-plugin.version>3.11.2</maven-javadoc-plugin.version>
+        <maven-dependency-plugin.version>3.9.0</maven-dependency-plugin.version>
+        <versions-maven-plugin.version>2.21.0</versions-maven-plugin.version>
     </properties>
 
     <dependencies>
@@ -116,6 +118,18 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+            <!-- 依赖分析（CI 质量卡点用 `mvn dependency:analyze`）；版本由属性统一管理 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>${maven-dependency-plugin.version}</version>
+            </plugin>
+            <!-- 依赖升级（CI 定时用 `mvn versions:use-latest-versions`）；版本由属性统一管理 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>versions-maven-plugin</artifactId>
+                <version>${versions-maven-plugin.version}</version>
             </plugin>
         </plugins>
     </build>
