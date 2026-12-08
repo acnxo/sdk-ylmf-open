@@ -5,7 +5,7 @@
 ## 方法签名
 
 ```java
-public ProApiResponse<UploadInitRi> resumeUpload(ResumeUploadRi input)
+public ProApiResponse<PostUploadInitRo> resumeUpload(ResumeUploadRi input)
 ```
 
 ## 基本信息
@@ -52,16 +52,16 @@ public ProApiResponse<UploadInitRi> resumeUpload(ResumeUploadRi input)
 
 ## 返回数据
 
-`ProApiResponse<UploadInitRi>`（`io.github.acnxo.sdk.ylmf.open.rio.UploadInitRi`）——**与 `/open/upload/init` 同结构**，故复用同一模型。
+`ProApiResponse<PostUploadInitRo>`（`io.github.acnxo.sdk.ylmf.open.rio.PostUploadInitRo`）——**与 `/open/upload/init` 同结构**，故复用同一模型。
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|
 | state | state | Boolean | true 正常；false 错误 |
 | code | code | Integer | 异常码 |
 | message | message | String | 异常信息 |
-| data | data | UploadInitRi | 续传调度结果 |
+| data | data | PostUploadInitRo | 续传调度结果 |
 
-`UploadInitRi`：
+`PostUploadInitRo`：
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|
@@ -84,7 +84,7 @@ public ProApiResponse<UploadInitRi> resumeUpload(ResumeUploadRi input)
 ```java
 UploadBaseRestService uploadBRService = new UploadBaseRestService();
 ResumeUploadRi input = new ResumeUploadRi(accessToken, fileSize, directoryId, fileId, pickCode);
-ProApiResponse<UploadInitRi> resp = uploadBRService.resumeUpload(input);
+ProApiResponse<PostUploadInitRo> resp = uploadBRService.resumeUpload(input);
 ```
 
 > 续传调度返回后，可复用 `Util.updateUploadParams` 组装上传上下文，继续向同一 object 直传剩余内容（整对象覆盖写）。完整上传链路（初始化 → 秒传判断 → 二次认证 → 获取 STS 凭证 → 直传 OSS）见 `NetDiskClient#doUploadFileOperate`。

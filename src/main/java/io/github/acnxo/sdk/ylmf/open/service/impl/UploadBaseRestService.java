@@ -15,8 +15,8 @@ import io.github.acnxo.sdk.ylmf.open.model.ProApiResponse;
 import io.github.acnxo.sdk.ylmf.open.rio.GetOSSUploadSTSTokenRi;
 import io.github.acnxo.sdk.ylmf.open.rio.OssUploadSTSTokenRo;
 import io.github.acnxo.sdk.ylmf.open.rio.PostUploadInitRi;
+import io.github.acnxo.sdk.ylmf.open.rio.PostUploadInitRo;
 import io.github.acnxo.sdk.ylmf.open.rio.ResumeUploadRi;
-import io.github.acnxo.sdk.ylmf.open.rio.UploadInitRi;
 import io.github.acnxo.sdk.ylmf.open.util.ProApiResponseUtil;
 import io.github.acnxo.sdk.ylmf.open.util.SerializationUtil;
 import io.github.acnxo.sdk.ylmf.open.util.YlmfHttpClient;
@@ -94,7 +94,7 @@ public class UploadBaseRestService {
      * @param input 入参
      * @return 上传初始化结果
      */
-    public ProApiResponse<UploadInitRi> postUploadInit(PostUploadInitRi input) {
+    public ProApiResponse<PostUploadInitRo> postUploadInit(PostUploadInitRi input) {
         Map<String, String> headers = new HashMap<>();
         headers.put(HTTPC.AUTHORIZATION, "Bearer " + input.getAccessToken());
         headers.put(HTTPC.CONTENT_TYPE, MimeConst.X_WWW_FORM_URLENCODED);
@@ -121,7 +121,7 @@ public class UploadBaseRestService {
 
          SerializationUtil.jsonPrettyFormat(responseBody);
 
-        ProApiResponse<UploadInitRi> uids = parseUploadInitResponse(responseBody);
+        ProApiResponse<PostUploadInitRo> uids = parseUploadInitResponse(responseBody);
         if (!ProApiResponseUtil.isOKProApiResponse(uids)) {
             logger.error("UploadInitCode: -1");
             logger.error("YLMF响应状态不正常  state:{} code:{} msg:{}", uids.getState(), uids.getCode(), uids.getMessage());
@@ -142,13 +142,13 @@ public class UploadBaseRestService {
      *
      * <p>上传中断后调用：携带 {@code /open/upload/init} 首次返回的 {@code pick_code}
      * （上传任务 key，必填）续传调度，返回与任务关联的 {@code bucket}/{@code object}/
-     * {@code callback}。返回体结构与 init 一致（{@code UploadInitRi}），可复用
+     * {@code callback}。返回体结构与 init 一致（{@code PostUploadInitRo}），可复用
      * {@code Util.updateUploadParams} 组装上传上下文后继续直传。</p>
      *
      * @param input 入参（fileSize/fileId/pickCode 必填）
-     * @return 续传调度结果（复用 UploadInitRi：pickCode/bucket/object/target/callback）
+     * @return 续传调度结果（复用 PostUploadInitRo：pickCode/bucket/object/target/callback）
      */
-    public ProApiResponse<UploadInitRi> resumeUpload(ResumeUploadRi input) {
+    public ProApiResponse<PostUploadInitRo> resumeUpload(ResumeUploadRi input) {
         Map<String, String> headers = new HashMap<>();
         headers.put(HTTPC.AUTHORIZATION, "Bearer " + input.getAccessToken());
         headers.put(HTTPC.CONTENT_TYPE, MimeConst.X_WWW_FORM_URLENCODED);
@@ -164,7 +164,7 @@ public class UploadBaseRestService {
         String responseBody = YlmfHttpClient.requestYlmf(HTTPConst.POST, YlmfEndpoint.URL_OPEN_UPLOAD_RESUME, null, headers, formBody);
         logger.info("/UploadResume接口  pick_code={}", input.getPickCode());
 
-        ProApiResponse<UploadInitRi> rids = parseUploadInitResponse(responseBody);
+        ProApiResponse<PostUploadInitRo> rids = parseUploadInitResponse(responseBody);
         if (!ProApiResponseUtil.isOKProApiResponse(rids)) {
             logger.error("UploadResumeCode: -1");
             logger.error("YLMF响应状态不正常  state:{} code:{} msg:{}", rids.getState(), rids.getCode(), rids.getMessage());
@@ -180,27 +180,27 @@ public class UploadBaseRestService {
      *
      * <p>115Open 文档声明 {@code data} 类型为 {@code object[]}，实际常见返回单个对象，
      * 或被包装成单元素数组 {@code [ {...} ]}。故先以 {@code JsonNode} 宽松接收，再判断
-     * {@code data} 是否为数组：是则取首元素解包为单个 {@link UploadInitRi}，否则直接转换；
+     * {@code data} 是否为数组：是则取首元素解包为单个 {@link PostUploadInitRo}，否则直接转换；
      * 空数组（如 token 过期等错误场景）返回 null data，由调用方按 {@code state}/{@code code} 判断。</p>
      *
      * @param responseBody 接口响应体
      * @return 反序列化结果
      */
-    private static ProApiResponse<UploadInitRi> parseUploadInitResponse(String responseBody) {
+    private static ProApiResponse<PostUploadInitRo> parseUploadInitResponse(String responseBody) {
         ProApiResponse<JsonNode> raw = SerializationUtil.deserialize(
                 responseBody, new TypeReference<ProApiResponse<JsonNode>>() {}.getType());
         JsonNode dataNode = raw.getData();
-        UploadInitRi init = null;
+        PostUploadInitRo init = null;
         if (dataNode != null) {
             if (dataNode.isArray()) {
                 if (!dataNode.isEmpty()) {
-                    init = JSONUtil.deserialize(dataNode.get(0).toString(), UploadInitRi.class);
+                    init = JSONUtil.deserialize(dataNode.get(0).toString(), PostUploadInitRo.class);
                 }
             } else {
-                init = JSONUtil.deserialize(dataNode.toString(), UploadInitRi.class);
+                init = JSONUtil.deserialize(dataNode.toString(), PostUploadInitRo.class);
             }
         }
-        ProApiResponse<UploadInitRi> uids = new ProApiResponse<>(init);
+        ProApiResponse<PostUploadInitRo> uids = new ProApiResponse<>(init);
         uids.setState(raw.getState());
         uids.setCode(raw.getCode());
         uids.setMessage(raw.getMessage());
