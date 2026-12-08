@@ -34,7 +34,7 @@
 <dependency>
     <groupId>io.github.acnxo</groupId>
     <artifactId>sdk-ylmf-open</artifactId>
-    <version>0.0.2</version>
+    <version>0.0.3</version>
 </dependency>
 ```
 
@@ -76,7 +76,7 @@ GitHub Packages 的 Maven Registry：
 
 | 触发方式 | 行为 |
 | --- | --- |
-| 推送 `v*` 标签（如 `v0.0.2`） | 以标签版本（`0.0.2`）发布正式版 |
+| 推送 `v*` 标签（如 `v0.0.3`） | 以标签版本（`0.0.3`）发布正式版 |
 | 发版 PR `Release:V<版本号>` 合并到 `main` | `AutoTagRelease` 自动打 tag 并触发发布 |
 | 手动运行 `PublishGitHubPackages` | 可指定版本；勾选 SNAPSHOT 则发布 `x.y.z-SNAPSHOT` |
 

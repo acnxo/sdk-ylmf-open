@@ -14,7 +14,7 @@ public final class YlmfOpenClient {
     /**
      * SDK 版本号，与 pom.xml 中 {@code <version>} 保持一致。
      */
-    public static final String VERSION = "0.0.2";
+    public static final String VERSION = "0.0.3";
 
     /**
      * 私有构造器，工具类不允许实例化。

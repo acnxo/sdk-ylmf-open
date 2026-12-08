@@ -5,7 +5,7 @@
 ## 方法签名
 
 ```java
-public ProApiResponse<UploadInitRi> postUploadInit(PostUploadInitRi input)
+public ProApiResponse<PostUploadInitRo> postUploadInit(PostUploadInitRi input)
 ```
 
 ## 基本信息
@@ -54,16 +54,16 @@ public ProApiResponse<UploadInitRi> postUploadInit(PostUploadInitRi input)
 
 ## 返回数据
 
-`ProApiResponse<UploadInitRi>`（`io.github.acnxo.sdk.ylmf.open.rio.UploadInitRi`）
+`ProApiResponse<PostUploadInitRo>`（`io.github.acnxo.sdk.ylmf.open.rio.PostUploadInitRo`）
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|
 | state | state | Boolean | true 正常；false 错误 |
 | code | code | Integer | 异常码 |
 | message | message | String | 异常信息 |
-| data | data | UploadInitRi | 上传初始化结果 |
+| data | data | PostUploadInitRo | 上传初始化结果 |
 
-`UploadInitRi`：
+`PostUploadInitRo`：
 
 | 字段 | JSON 字段 | 类型 | 说明 |
 |---|---|---|---|
@@ -84,7 +84,7 @@ public ProApiResponse<UploadInitRi> postUploadInit(PostUploadInitRi input)
 ```java
 UploadBaseRestService uploadBRService = new UploadBaseRestService();
 PostUploadInitRi input = new PostUploadInitRi(accessToken, ufm, directoryId);
-ProApiResponse<UploadInitRi> resp = uploadBRService.postUploadInit(input);
+ProApiResponse<PostUploadInitRo> resp = uploadBRService.postUploadInit(input);
 ```
 
 > 完整上传链路（初始化 → 秒传判断 → 二次认证 → 获取 STS 凭证 → 直传 OSS）见 `NetDiskClient#doUploadFileOperate`。
