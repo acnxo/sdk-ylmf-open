@@ -12,7 +12,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @deprecated 命名与实际语义不符：该类是 {@code POST /open/upload/init} 的响应对象，
  *             已由 {@link PostUploadInitRo} 取代，仅保留用于平滑过渡，后续版本删除。
  */
-@Deprecated(since = "0.0.2", forRemoval = true)
+@Deprecated(since = "0.0.3", forRemoval = true)
 public class UploadInitRi {
     /**
      *   上传状态；1：非秒传；2：秒传
