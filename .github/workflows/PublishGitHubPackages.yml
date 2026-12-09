@@ -93,7 +93,9 @@ jobs:
           mvn -B versions:set \
             -DnewVersion="${{ steps.version.outputs.version }}" \
             -DgenerateBackupPoms=false \
-            --no-transfer-progress
+            --no-transfer-progress \
+            -Dmaven.wagon.http.retryHandler.count=1 \
+            -Daether.connector.http.retryHandler.count=1
 
       - name: DeployToGitHubPackages
         env:
@@ -103,7 +105,9 @@ jobs:
           mvn -B deploy \
             -P github-packages \
             -DskipTests \
-            --no-transfer-progress
+            --no-transfer-progress \
+            -Dmaven.wagon.http.retryHandler.count=1 \
+            -Daether.connector.http.retryHandler.count=1
 
       - name: PublishSummary
         if: always()

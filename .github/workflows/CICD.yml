@@ -60,7 +60,7 @@ jobs:
           cache: 'maven'
 
       - name: CompileSource
-        run: mvn -B compile --no-transfer-progress
+        run: mvn -B compile --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
 
   # ============================================================
   # 单元测试（Build/Compile 成功后执行）
@@ -86,7 +86,7 @@ jobs:
           cache: 'maven'
 
       - name: RunUnitTests
-        run: mvn -B test --no-transfer-progress
+        run: mvn -B test --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
         env:
           JAVA_OPTS: -Xmx512m
 
@@ -118,10 +118,10 @@ jobs:
           cache: 'maven'
 
       - name: RunSpotBugsAnalysis
-        run: mvn -B spotbugs:check --no-transfer-progress
+        run: mvn -B spotbugs:check --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
 
       - name: RunDependencyAnalysis
-        run: mvn -B dependency:analyze --no-transfer-progress
+        run: mvn -B dependency:analyze --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
         continue-on-error: true
 
   # ============================================================
@@ -148,7 +148,7 @@ jobs:
           cache: 'maven'
 
       - name: PackageArtifacts
-        run: mvn -B package -DskipTests --no-transfer-progress
+        run: mvn -B package -DskipTests --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
 
       - name: UploadJarArtifacts
         uses: actions/upload-artifact@v7
@@ -189,7 +189,7 @@ jobs:
           cache: 'maven'
 
       - name: ApplyLatestVersions
-        run: mvn -B versions:use-latest-versions -DgenerateBackupPoms=false --no-transfer-progress
+        run: mvn -B versions:use-latest-versions -DgenerateBackupPoms=false --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
 
       - name: CreatePullRequest
         uses: peter-evans/create-pull-request@v8
