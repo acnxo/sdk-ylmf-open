@@ -11,12 +11,6 @@ package io.github.acnxo.sdk.ylmf.open.c;
 public class YlmfEndpoint {
     /** API域  */
     public static final String API_BASE_DOMAIN_QRCODE = "https://qrcodeapi.115.com";
-    /**
-     * 轮询二维码扫描状态：<a href="https://qrcodeapi.115.com/get/status/">/get/status/</a>
-     *
-     * <p>结尾的 {@code /} 不可省略：115 服务端要求该路径带尾斜杠，
-     * 缺少时（{@code /get/status?uid=..&time=..&sign=..}）返回 404。</p>
-     */
     public static final String URL_GET_QRCODE_STATUS = API_BASE_DOMAIN_QRCODE + "/get/status/";
 
     /** API域  */
