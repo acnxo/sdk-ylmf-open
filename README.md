@@ -129,7 +129,8 @@ mvn deploy -P github-packages
 
 - 项目文档：[Docs/README.md](Docs/README.md)
 - SDK 接口文档：[Docs/SDK/OssYlmf](Docs/SDK/OssYlmf)
-- 115网盘开放平台 OpenAPI 文档：https://www.yuque.com/115yun/open
+- 115网盘开放平台 OpenAPI 文档（官方）：https://open.115.com/developer-doc
+- 115网盘开放平台 OpenAPI 文档（语雀，旧版备份）：https://www.yuque.com/115yun/open
 
 ## 许可证
 
