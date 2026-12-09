@@ -27,7 +27,6 @@ public class YlmfEndpoint {
     public static final String URL_OPEN_AUTH_DEVICE_CODE = API_BASE_DOMAIN_PASSPORT + "/open/authDeviceCode";
     public static final String URL_OPEN_DEVICE_CODE_TO_TOKEN = API_BASE_DOMAIN_PASSPORT + "/open/deviceCodeToToken";
     public static final String URL_OPEN_AUTH_CODE_TO_TOKEN = API_BASE_DOMAIN_PASSPORT + "/open/authCodeToToken";
-// "https://passportapi.115.com/open/authCodeToToken"
 
     /** API域  */
     public static final String API_BASE_DOMAIN = "https://proapi.115.com";
