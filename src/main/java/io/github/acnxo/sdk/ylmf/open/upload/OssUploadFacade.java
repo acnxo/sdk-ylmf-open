@@ -27,7 +27,10 @@ import java.util.function.Supplier;
  *
  * @author CNXNC
  * @since 20260823
+ * @deprecated 上传门面已由 {@link io.github.acnxo.sdk.oss.ali.OssUploadFacadeV2} 取代，
+ *             仅保留用于平滑过渡，后续版本删除。
  */
+@Deprecated(since = "0.0.6", forRemoval = true)
 public class OssUploadFacade {
 
     private static final Logger logger = LoggerFactory.getLogger(OssUploadFacade.class);
