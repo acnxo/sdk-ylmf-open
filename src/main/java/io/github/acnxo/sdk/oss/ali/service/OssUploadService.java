@@ -28,7 +28,10 @@ public interface OssUploadService {
      *
      * @param ctx
      * @return
+     * @deprecated 入参 {@link OssUploadContext} 已标记为过时，本重载随之废弃；
+     *             请改用 {@link #upload(OssUploadRestIn)}，后续版本删除。
      */
+    @Deprecated(since = "0.0.6", forRemoval = true)
     ProApiResponse<UploadLocalFileRo> upload(OssUploadContext ctx);
 
 
