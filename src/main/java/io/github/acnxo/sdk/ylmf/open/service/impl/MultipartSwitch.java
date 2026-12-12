@@ -31,7 +31,7 @@ public final class MultipartSwitch {
 
     /** 分片大小（字节）：默认 5MB（100KB~5GB 合法区间） */
     private static final int PART_SIZE_BYTES =
-            intOf("YLMF_OSS_MULTIPART_PART_SIZE", "ylmf.oss.multipart.partSize", 5 * 124 * 1024);
+            intOf("YLMF_OSS_MULTIPART_PART_SIZE", "ylmf.oss.multipart.partSize", 5 * 1024 * 1024);
 
     /** 并发上传分片数：默认 1（顺序，稳字优先）；后续按内存规格调大 */
     private static final int CONCURRENCY =
