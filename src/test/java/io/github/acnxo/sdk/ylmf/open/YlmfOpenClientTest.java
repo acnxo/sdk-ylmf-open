@@ -11,6 +11,6 @@ class YlmfOpenClientTest {
 
     @Test
     void versionShouldMatchPom() {
-        assertEquals("0.0.5", YlmfOpenClient.VERSION);
+        assertEquals("0.0.6", YlmfOpenClient.VERSION);
     }
 }
