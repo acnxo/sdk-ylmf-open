@@ -11,7 +11,10 @@ import io.github.acnxo.sdk.ylmf.open.dto.PendingFileMeta;
  *
  * @author CNXNC
  * @since 20260823
+ * @deprecated 上传上下文契约将随 OSS 上传通道重构一并调整，当前保留用于平滑过渡，
+ *             后续版本删除；新增调用请勿再依赖本类。
  */
+@Deprecated(since = "0.0.6", forRemoval = true)
 public class OssUploadContext {
 
     /** STS 会话凭证（endpoint/region/AK/SK/token/expiration） */

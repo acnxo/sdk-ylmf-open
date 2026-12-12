@@ -56,7 +56,10 @@ import java.util.regex.Pattern;
  *
  * @author CNXNC
  * @since 20260829
+ * @deprecated 分片上传实现已由 {@link io.github.acnxo.sdk.oss.ali.service.impl.OssMultipartUploadV2ServiceImpl}
+ *             取代，仅保留用于平滑过渡，后续版本删除。
  */
+@Deprecated(since = "0.0.6", forRemoval = true)
 public class OssMultipartUploadService {
 
     private static final Logger logger = LoggerFactory.getLogger(OssMultipartUploadService.class);
