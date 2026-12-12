@@ -5,6 +5,15 @@ import io.github.acnxo.sdk.ylmf.open.model.STSTokenRequest;
 
 import java.util.Map;
 
+/**
+ * OssSTSProvider
+ *
+ * <p>OSS 临时凭证的提供方 SPI：由调用方实现并注入，用于从自有 STS 服务换取
+ * 阿里云对象存储的 AK/SK 与 SecurityToken。</p>
+ *
+ * @author CNXNC
+ * @since 20261213
+ */
 public interface OssSTSProvider {
 
     /** 可选的初始化方法，用于接收配置。 */

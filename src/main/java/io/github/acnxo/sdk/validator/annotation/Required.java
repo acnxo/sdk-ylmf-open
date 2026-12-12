@@ -6,6 +6,15 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+/**
+ * Required
+ *
+ * <p>标记字段必填，可通过 {@link #allowBlank()} 与 {@link #allowEmpty()}
+ * 分别放开空白字符与空集合的判定。</p>
+ *
+ * @author CNXNC
+ * @since 20261213
+ */
 @Target({ElementType.FIELD, ElementType.RECORD_COMPONENT})
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
