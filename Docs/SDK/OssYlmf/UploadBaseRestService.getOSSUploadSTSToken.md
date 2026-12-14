@@ -1,6 +1,8 @@
 # UploadBaseRestService.getOSSUploadSTSToken
 
-> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UploadBaseRestService.java`
+> 接口：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/UploadBaseRestService.java`
+>
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UploadBaseRestServiceImpl.java`
 
 ## 方法签名
 
@@ -60,7 +62,8 @@ public static ProApiResponse<OssUploadSTSTokenDto> getOSSUploadSTSToken(GetUploa
 
 ```java
 GetUploadTokenRi input = new GetUploadTokenRi(accessToken);
-ProApiResponse<OssUploadSTSTokenDto> resp = UploadBaseRestService.getOSSUploadSTSToken(input);
+UploadBaseRestService uploadBRService = new UploadBaseRestServiceImpl();
+ProApiResponse<OssUploadSTSTokenDto> resp = uploadBRService.getOSSUploadSTSToken(input);
 OssUploadSTSTokenDto token = resp.getData();
 ```
 

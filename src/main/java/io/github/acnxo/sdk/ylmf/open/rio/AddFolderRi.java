@@ -1,6 +1,6 @@
 package io.github.acnxo.sdk.ylmf.open.rio;
 
-import lombok.Data;
+import java.util.Objects;
 
 /**
  * AddFolderRi
@@ -10,7 +10,6 @@ import lombok.Data;
  * @author CNXNC
  * @since 20260822
  */
-@Data
 public class AddFolderRi {
 
     /** 115 开放平台 access_token */
@@ -29,5 +28,66 @@ public class AddFolderRi {
         this.accessToken = accessToken;
         this.pid = pid;
         this.fileName = fileName;
+    }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public void setAccessToken(String accessToken) {
+        this.accessToken = accessToken;
+    }
+
+    public String getPid() {
+        return pid;
+    }
+
+    public void setPid(String pid) {
+        this.pid = pid;
+    }
+
+    public String getFileName() {
+        return fileName;
+    }
+
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
+
+    @Override
+    public String toString() {
+        return "AddFolderRi(accessToken=" + accessToken
+                + ", pid=" + pid
+                + ", fileName=" + fileName
+                + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) {
+            return true;
+        }
+        if (!(o instanceof AddFolderRi)) {
+            return false;
+        }
+        AddFolderRi other = (AddFolderRi) o;
+        if (!other.canEqual(this)) {
+            return false;
+        }
+        return Objects.equals(this.accessToken, other.accessToken)
+                && Objects.equals(this.pid, other.pid)
+                && Objects.equals(this.fileName, other.fileName);
+    }
+
+    protected boolean canEqual(Object other) {
+        return other instanceof AddFolderRi;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                this.accessToken,
+                this.pid,
+                this.fileName);
     }
 }

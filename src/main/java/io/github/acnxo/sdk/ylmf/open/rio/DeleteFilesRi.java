@@ -1,6 +1,6 @@
 package io.github.acnxo.sdk.ylmf.open.rio;
 
-import lombok.Data;
+import java.util.Objects;
 
 /**
  * DeleteFilesRi
@@ -10,7 +10,6 @@ import lombok.Data;
  * @author CNXNC
  * @since 20260822
  */
-@Data
 public class DeleteFilesRi {
 
     /** 115 开放平台 access_token */
@@ -29,5 +28,66 @@ public class DeleteFilesRi {
         this.accessToken = accessToken;
         this.fileIds = fileIds;
         this.parentId = parentId;
+    }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public void setAccessToken(String accessToken) {
+        this.accessToken = accessToken;
+    }
+
+    public String getFileIds() {
+        return fileIds;
+    }
+
+    public void setFileIds(String fileIds) {
+        this.fileIds = fileIds;
+    }
+
+    public String getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(String parentId) {
+        this.parentId = parentId;
+    }
+
+    @Override
+    public String toString() {
+        return "DeleteFilesRi(accessToken=" + accessToken
+                + ", fileIds=" + fileIds
+                + ", parentId=" + parentId
+                + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) {
+            return true;
+        }
+        if (!(o instanceof DeleteFilesRi)) {
+            return false;
+        }
+        DeleteFilesRi other = (DeleteFilesRi) o;
+        if (!other.canEqual(this)) {
+            return false;
+        }
+        return Objects.equals(this.accessToken, other.accessToken)
+                && Objects.equals(this.fileIds, other.fileIds)
+                && Objects.equals(this.parentId, other.parentId);
+    }
+
+    protected boolean canEqual(Object other) {
+        return other instanceof DeleteFilesRi;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                this.accessToken,
+                this.fileIds,
+                this.parentId);
     }
 }

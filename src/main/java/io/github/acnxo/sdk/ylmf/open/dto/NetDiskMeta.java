@@ -6,6 +6,7 @@ package io.github.acnxo.sdk.ylmf.open.dto;
  * @author CNXNC
  * @since 20251028
  */
+@Deprecated
 public class NetDiskMeta {
 
     private String dirId;
