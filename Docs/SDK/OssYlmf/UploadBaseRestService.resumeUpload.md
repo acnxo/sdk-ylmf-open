@@ -1,6 +1,8 @@
 # UploadBaseRestService.resumeUpload
 
-> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UploadBaseRestService.java`
+> 接口：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/UploadBaseRestService.java`
+>
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UploadBaseRestServiceImpl.java`
 
 ## 方法签名
 
@@ -82,7 +84,7 @@ public ProApiResponse<PostUploadInitRo> resumeUpload(ResumeUploadRi input)
 ## 调用示例
 
 ```java
-UploadBaseRestService uploadBRService = new UploadBaseRestService();
+UploadBaseRestService uploadBRService = new UploadBaseRestServiceImpl();
 ResumeUploadRi input = new ResumeUploadRi(accessToken, fileSize, directoryId, fileId, pickCode);
 ProApiResponse<PostUploadInitRo> resp = uploadBRService.resumeUpload(input);
 ```

@@ -1,9 +1,9 @@
 package io.github.acnxo.sdk.ylmf.open.rio;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * GetFileInfoRo
@@ -13,7 +13,6 @@ import java.util.List;
  * @author CNXNC
  * @since 20260822
  */
-@Data
 public class GetFileInfoRo {
 
     /** 包含文件总数量 */
@@ -74,7 +73,6 @@ public class GetFileInfoRo {
     /** 文件(夹)所在的路径 */
     private List<PathItem> paths;
 
-    @Data
     public static class PathItem {
 
         /** 父目录ID */
@@ -84,5 +82,265 @@ public class GetFileInfoRo {
         /** 父目录名称 */
         @JsonProperty("file_name")
         private String fileName;
+
+        public PathItem() {
+        }
+
+        public String getFileId() {
+            return fileId;
+        }
+
+        public void setFileId(String fileId) {
+            this.fileId = fileId;
+        }
+
+        public String getFileName() {
+            return fileName;
+        }
+
+        public void setFileName(String fileName) {
+            this.fileName = fileName;
+        }
+
+        @Override
+        public String toString() {
+            return "GetFileInfoRo.PathItem(fileId=" + fileId
+                    + ", fileName=" + fileName
+                    + ")";
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (o == this) {
+                return true;
+            }
+            if (!(o instanceof PathItem)) {
+                return false;
+            }
+            PathItem other = (PathItem) o;
+            if (!other.canEqual(this)) {
+                return false;
+            }
+            return Objects.equals(this.fileId, other.fileId)
+                    && Objects.equals(this.fileName, other.fileName);
+        }
+
+        protected boolean canEqual(Object other) {
+            return other instanceof PathItem;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(
+                    this.fileId,
+                    this.fileName);
+        }
+    }
+
+    public GetFileInfoRo() {
+    }
+
+    public String getCount() {
+        return count;
+    }
+
+    public void setCount(String count) {
+        this.count = count;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
+    }
+
+    public Integer getSizeByte() {
+        return sizeByte;
+    }
+
+    public void setSizeByte(Integer sizeByte) {
+        this.sizeByte = sizeByte;
+    }
+
+    public String getFolderCount() {
+        return folderCount;
+    }
+
+    public void setFolderCount(String folderCount) {
+        this.folderCount = folderCount;
+    }
+
+    public Long getPlayLong() {
+        return playLong;
+    }
+
+    public void setPlayLong(Long playLong) {
+        this.playLong = playLong;
+    }
+
+    public Long getShowPlayLong() {
+        return showPlayLong;
+    }
+
+    public void setShowPlayLong(Long showPlayLong) {
+        this.showPlayLong = showPlayLong;
+    }
+
+    public String getPtime() {
+        return ptime;
+    }
+
+    public void setPtime(String ptime) {
+        this.ptime = ptime;
+    }
+
+    public String getUtime() {
+        return utime;
+    }
+
+    public void setUtime(String utime) {
+        this.utime = utime;
+    }
+
+    public String getFileName() {
+        return fileName;
+    }
+
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
+
+    public String getPickCode() {
+        return pickCode;
+    }
+
+    public void setPickCode(String pickCode) {
+        this.pickCode = pickCode;
+    }
+
+    public String getSha1() {
+        return sha1;
+    }
+
+    public void setSha1(String sha1) {
+        this.sha1 = sha1;
+    }
+
+    public String getFileId() {
+        return fileId;
+    }
+
+    public void setFileId(String fileId) {
+        this.fileId = fileId;
+    }
+
+    public String getIsMark() {
+        return isMark;
+    }
+
+    public void setIsMark(String isMark) {
+        this.isMark = isMark;
+    }
+
+    public Long getOpenTime() {
+        return openTime;
+    }
+
+    public void setOpenTime(Long openTime) {
+        this.openTime = openTime;
+    }
+
+    public String getFileCategory() {
+        return fileCategory;
+    }
+
+    public void setFileCategory(String fileCategory) {
+        this.fileCategory = fileCategory;
+    }
+
+    public List<PathItem> getPaths() {
+        return paths;
+    }
+
+    public void setPaths(List<PathItem> paths) {
+        this.paths = paths;
+    }
+
+    @Override
+    public String toString() {
+        return "GetFileInfoRo(count=" + count
+                + ", size=" + size
+                + ", sizeByte=" + sizeByte
+                + ", folderCount=" + folderCount
+                + ", playLong=" + playLong
+                + ", showPlayLong=" + showPlayLong
+                + ", ptime=" + ptime
+                + ", utime=" + utime
+                + ", fileName=" + fileName
+                + ", pickCode=" + pickCode
+                + ", sha1=" + sha1
+                + ", fileId=" + fileId
+                + ", isMark=" + isMark
+                + ", openTime=" + openTime
+                + ", fileCategory=" + fileCategory
+                + ", paths=" + paths
+                + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) {
+            return true;
+        }
+        if (!(o instanceof GetFileInfoRo)) {
+            return false;
+        }
+        GetFileInfoRo other = (GetFileInfoRo) o;
+        if (!other.canEqual(this)) {
+            return false;
+        }
+        return Objects.equals(this.count, other.count)
+                && Objects.equals(this.size, other.size)
+                && Objects.equals(this.sizeByte, other.sizeByte)
+                && Objects.equals(this.folderCount, other.folderCount)
+                && Objects.equals(this.playLong, other.playLong)
+                && Objects.equals(this.showPlayLong, other.showPlayLong)
+                && Objects.equals(this.ptime, other.ptime)
+                && Objects.equals(this.utime, other.utime)
+                && Objects.equals(this.fileName, other.fileName)
+                && Objects.equals(this.pickCode, other.pickCode)
+                && Objects.equals(this.sha1, other.sha1)
+                && Objects.equals(this.fileId, other.fileId)
+                && Objects.equals(this.isMark, other.isMark)
+                && Objects.equals(this.openTime, other.openTime)
+                && Objects.equals(this.fileCategory, other.fileCategory)
+                && Objects.equals(this.paths, other.paths);
+    }
+
+    protected boolean canEqual(Object other) {
+        return other instanceof GetFileInfoRo;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                this.count,
+                this.size,
+                this.sizeByte,
+                this.folderCount,
+                this.playLong,
+                this.showPlayLong,
+                this.ptime,
+                this.utime,
+                this.fileName,
+                this.pickCode,
+                this.sha1,
+                this.fileId,
+                this.isMark,
+                this.openTime,
+                this.fileCategory,
+                this.paths);
     }
 }

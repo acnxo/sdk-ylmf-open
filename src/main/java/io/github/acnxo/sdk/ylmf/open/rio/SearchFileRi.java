@@ -1,6 +1,6 @@
 package io.github.acnxo.sdk.ylmf.open.rio;
 
-import lombok.Data;
+import java.util.Objects;
 
 /**
  * SearchFileRi
@@ -10,7 +10,6 @@ import lombok.Data;
  * @author CNXNC
  * @since 20260822
  */
-@Data
 public class SearchFileRi {
 
     /** 115 开放平台 access_token */
@@ -63,5 +62,154 @@ public class SearchFileRi {
         this.fc = fc;
         this.type = type;
         this.suffix = suffix;
+    }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public void setAccessToken(String accessToken) {
+        this.accessToken = accessToken;
+    }
+
+    public String getSearchValue() {
+        return searchValue;
+    }
+
+    public void setSearchValue(String searchValue) {
+        this.searchValue = searchValue;
+    }
+
+    public String getLimit() {
+        return limit;
+    }
+
+    public void setLimit(String limit) {
+        this.limit = limit;
+    }
+
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(String offset) {
+        this.offset = offset;
+    }
+
+    public String getFileLabel() {
+        return fileLabel;
+    }
+
+    public void setFileLabel(String fileLabel) {
+        this.fileLabel = fileLabel;
+    }
+
+    public String getCid() {
+        return cid;
+    }
+
+    public void setCid(String cid) {
+        this.cid = cid;
+    }
+
+    public String getGteDay() {
+        return gteDay;
+    }
+
+    public void setGteDay(String gteDay) {
+        this.gteDay = gteDay;
+    }
+
+    public String getLteDay() {
+        return lteDay;
+    }
+
+    public void setLteDay(String lteDay) {
+        this.lteDay = lteDay;
+    }
+
+    public String getFc() {
+        return fc;
+    }
+
+    public void setFc(String fc) {
+        this.fc = fc;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getSuffix() {
+        return suffix;
+    }
+
+    public void setSuffix(String suffix) {
+        this.suffix = suffix;
+    }
+
+    @Override
+    public String toString() {
+        return "SearchFileRi(accessToken=" + accessToken
+                + ", searchValue=" + searchValue
+                + ", limit=" + limit
+                + ", offset=" + offset
+                + ", fileLabel=" + fileLabel
+                + ", cid=" + cid
+                + ", gteDay=" + gteDay
+                + ", lteDay=" + lteDay
+                + ", fc=" + fc
+                + ", type=" + type
+                + ", suffix=" + suffix
+                + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) {
+            return true;
+        }
+        if (!(o instanceof SearchFileRi)) {
+            return false;
+        }
+        SearchFileRi other = (SearchFileRi) o;
+        if (!other.canEqual(this)) {
+            return false;
+        }
+        return Objects.equals(this.accessToken, other.accessToken)
+                && Objects.equals(this.searchValue, other.searchValue)
+                && Objects.equals(this.limit, other.limit)
+                && Objects.equals(this.offset, other.offset)
+                && Objects.equals(this.fileLabel, other.fileLabel)
+                && Objects.equals(this.cid, other.cid)
+                && Objects.equals(this.gteDay, other.gteDay)
+                && Objects.equals(this.lteDay, other.lteDay)
+                && Objects.equals(this.fc, other.fc)
+                && Objects.equals(this.type, other.type)
+                && Objects.equals(this.suffix, other.suffix);
+    }
+
+    protected boolean canEqual(Object other) {
+        return other instanceof SearchFileRi;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                this.accessToken,
+                this.searchValue,
+                this.limit,
+                this.offset,
+                this.fileLabel,
+                this.cid,
+                this.gteDay,
+                this.lteDay,
+                this.fc,
+                this.type,
+                this.suffix);
     }
 }

@@ -1,6 +1,8 @@
 # AuthBaseRestService.refreshToken
 
-> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/AuthBaseRestService.java`
+> 接口：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/AuthBaseRestService.java`
+>
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/AuthBaseRestServiceImpl.java`
 
 ## 方法签名
 
@@ -59,7 +61,7 @@ public PassportApiResponse<YlmfToken> refreshToken(RefreshTokenRi refreshTokenRi
 ## 调用示例
 
 ```java
-AuthBaseRestService authBRService = new AuthBaseRestService();
+AuthBaseRestService authBRService = new AuthBaseRestServiceImpl();
 RefreshTokenRi input = new RefreshTokenRi(oldRefreshToken);
 PassportApiResponse<YlmfToken> resp = authBRService.refreshToken(input);
 if (resp.getState() == 1) {

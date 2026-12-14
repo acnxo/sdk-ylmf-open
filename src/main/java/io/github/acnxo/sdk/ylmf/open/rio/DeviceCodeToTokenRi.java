@@ -1,6 +1,6 @@
 package io.github.acnxo.sdk.ylmf.open.rio;
 
-import lombok.Data;
+import java.util.Objects;
 
 /**
  * DeviceCodeToTokenRi
@@ -10,7 +10,6 @@ import lombok.Data;
  * @author CNXNC
  * @since 20261207
  */
-@Data
 public class DeviceCodeToTokenRi {
 
     /** 二维码唯一标识 */
@@ -25,5 +24,55 @@ public class DeviceCodeToTokenRi {
     public DeviceCodeToTokenRi(String uid, String codeVerifier) {
         this.uid = uid;
         this.codeVerifier = codeVerifier;
+    }
+
+    public String getUid() {
+        return uid;
+    }
+
+    public void setUid(String uid) {
+        this.uid = uid;
+    }
+
+    public String getCodeVerifier() {
+        return codeVerifier;
+    }
+
+    public void setCodeVerifier(String codeVerifier) {
+        this.codeVerifier = codeVerifier;
+    }
+
+    @Override
+    public String toString() {
+        return "DeviceCodeToTokenRi(uid=" + uid
+                + ", codeVerifier=" + codeVerifier
+                + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) {
+            return true;
+        }
+        if (!(o instanceof DeviceCodeToTokenRi)) {
+            return false;
+        }
+        DeviceCodeToTokenRi other = (DeviceCodeToTokenRi) o;
+        if (!other.canEqual(this)) {
+            return false;
+        }
+        return Objects.equals(this.uid, other.uid)
+                && Objects.equals(this.codeVerifier, other.codeVerifier);
+    }
+
+    protected boolean canEqual(Object other) {
+        return other instanceof DeviceCodeToTokenRi;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                this.uid,
+                this.codeVerifier);
     }
 }

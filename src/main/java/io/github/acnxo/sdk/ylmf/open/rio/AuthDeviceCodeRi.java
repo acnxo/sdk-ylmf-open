@@ -1,6 +1,6 @@
 package io.github.acnxo.sdk.ylmf.open.rio;
 
-import lombok.Data;
+import java.util.Objects;
 
 /**
  * AuthDeviceCodeRi
@@ -10,7 +10,6 @@ import lombok.Data;
  * @author CNXNC
  * @since 20261207
  */
-@Data
 public class AuthDeviceCodeRi {
 
     /** 开放平台 client_id */
@@ -29,5 +28,66 @@ public class AuthDeviceCodeRi {
         this.clientId = clientId;
         this.codeVerifier = codeVerifier;
         this.codeChallenge = codeChallenge;
+    }
+
+    public String getClientId() {
+        return clientId;
+    }
+
+    public void setClientId(String clientId) {
+        this.clientId = clientId;
+    }
+
+    public String getCodeVerifier() {
+        return codeVerifier;
+    }
+
+    public void setCodeVerifier(String codeVerifier) {
+        this.codeVerifier = codeVerifier;
+    }
+
+    public String getCodeChallenge() {
+        return codeChallenge;
+    }
+
+    public void setCodeChallenge(String codeChallenge) {
+        this.codeChallenge = codeChallenge;
+    }
+
+    @Override
+    public String toString() {
+        return "AuthDeviceCodeRi(clientId=" + clientId
+                + ", codeVerifier=" + codeVerifier
+                + ", codeChallenge=" + codeChallenge
+                + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) {
+            return true;
+        }
+        if (!(o instanceof AuthDeviceCodeRi)) {
+            return false;
+        }
+        AuthDeviceCodeRi other = (AuthDeviceCodeRi) o;
+        if (!other.canEqual(this)) {
+            return false;
+        }
+        return Objects.equals(this.clientId, other.clientId)
+                && Objects.equals(this.codeVerifier, other.codeVerifier)
+                && Objects.equals(this.codeChallenge, other.codeChallenge);
+    }
+
+    protected boolean canEqual(Object other) {
+        return other instanceof AuthDeviceCodeRi;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                this.clientId,
+                this.codeVerifier,
+                this.codeChallenge);
     }
 }

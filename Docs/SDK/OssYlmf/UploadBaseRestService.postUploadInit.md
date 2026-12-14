@@ -1,6 +1,8 @@
 # UploadBaseRestService.postUploadInit
 
-> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UploadBaseRestService.java`
+> 接口：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/UploadBaseRestService.java`
+>
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UploadBaseRestServiceImpl.java`
 
 ## 方法签名
 
@@ -82,7 +84,7 @@ public ProApiResponse<PostUploadInitRo> postUploadInit(PostUploadInitRi input)
 ## 调用示例
 
 ```java
-UploadBaseRestService uploadBRService = new UploadBaseRestService();
+UploadBaseRestService uploadBRService = new UploadBaseRestServiceImpl();
 PostUploadInitRi input = new PostUploadInitRi(accessToken, ufm, directoryId);
 ProApiResponse<PostUploadInitRo> resp = uploadBRService.postUploadInit(input);
 ```
