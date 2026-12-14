@@ -1,6 +1,6 @@
 package io.github.acnxo.sdk.ylmf.open.rio;
 
-import lombok.Data;
+import java.util.Objects;
 
 /**
  * CopyFilesRi
@@ -10,7 +10,6 @@ import lombok.Data;
  * @author CNXNC
  * @since 20260822
  */
-@Data
 public class CopyFilesRi {
 
     /** 115 开放平台 access_token */
@@ -33,5 +32,77 @@ public class CopyFilesRi {
         this.pid = pid;
         this.fileId = fileId;
         this.nodupli = nodupli;
+    }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public void setAccessToken(String accessToken) {
+        this.accessToken = accessToken;
+    }
+
+    public String getPid() {
+        return pid;
+    }
+
+    public void setPid(String pid) {
+        this.pid = pid;
+    }
+
+    public String getFileId() {
+        return fileId;
+    }
+
+    public void setFileId(String fileId) {
+        this.fileId = fileId;
+    }
+
+    public String getNodupli() {
+        return nodupli;
+    }
+
+    public void setNodupli(String nodupli) {
+        this.nodupli = nodupli;
+    }
+
+    @Override
+    public String toString() {
+        return "CopyFilesRi(accessToken=" + accessToken
+                + ", pid=" + pid
+                + ", fileId=" + fileId
+                + ", nodupli=" + nodupli
+                + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) {
+            return true;
+        }
+        if (!(o instanceof CopyFilesRi)) {
+            return false;
+        }
+        CopyFilesRi other = (CopyFilesRi) o;
+        if (!other.canEqual(this)) {
+            return false;
+        }
+        return Objects.equals(this.accessToken, other.accessToken)
+                && Objects.equals(this.pid, other.pid)
+                && Objects.equals(this.fileId, other.fileId)
+                && Objects.equals(this.nodupli, other.nodupli);
+    }
+
+    protected boolean canEqual(Object other) {
+        return other instanceof CopyFilesRi;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                this.accessToken,
+                this.pid,
+                this.fileId,
+                this.nodupli);
     }
 }
