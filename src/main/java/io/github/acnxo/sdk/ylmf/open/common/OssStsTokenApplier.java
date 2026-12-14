@@ -31,10 +31,27 @@ public final class OssStsTokenApplier {
     /**
      * 将 STS 响应应用到会话上下文（endpoint 规整 + region 推导 + 凭证 6 字段写入）。
      *
-     * @param session 目标会话上下文（不得为 null）
      * @param dto     115 STS 响应 Data（不得为 null）
+     * @param session 目标会话上下文（不得为 null）
      */
     public static void applyTo(OssUploadSTSTokenRo dto, OssUploadRestIn session) {
+        String endpoint = AliOssUtil.getEndpoint(dto.getEndpoint());
+        String region = AliOssUtil.getRegion(endpoint);
+        session.setEndpoint(endpoint);
+        session.setRegion(region);
+        session.setAccessKeyId(dto.getAccessKeyId());
+        session.setAccessKeySecret(dto.getAccessKeySecret());
+        session.setSecurityToken(dto.getSecurityToken());
+        session.setExpiration(dto.getExpiration());
+    }
+
+    /**
+     * 将 STS 响应应用到会话上下文（endpoint 规整 + region 推导 + 凭证 6 字段写入）。
+     *
+     * @param dto     115 STS 响应 Data（不得为 null）
+     * @param session 目标会话上下文（不得为 null）
+     */
+    public static void applyTo(OssUploadSTSTokenRo dto, UploadSessionContext session) {
         String endpoint = AliOssUtil.getEndpoint(dto.getEndpoint());
         String region = AliOssUtil.getRegion(endpoint);
         session.setEndpoint(endpoint);
