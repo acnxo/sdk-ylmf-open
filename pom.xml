@@ -6,7 +6,7 @@
 
     <groupId>io.github.acnxo</groupId>
     <artifactId>sdk-ylmf-open</artifactId>
-    <version>0.0.6</version>
+    <version>0.0.7</version>
     <packaging>jar</packaging>
 
     <name>sdk-ylmf-open</name>
