@@ -1,6 +1,8 @@
 # UserBaseRestService.getUserInfo
 
-> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UserBaseRestService.java`
+> 接口：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/UserBaseRestService.java`
+>
+> 实现类：`src/main/java/io/github/acnxo/sdk/ylmf/open/service/impl/UserBaseRestServiceImpl.java`
 
 ## 方法签名
 
@@ -66,7 +68,7 @@ public ProApiResponse<GetUserInfoRo> getUserInfo(GetUserInfoRi input)
 ## 调用示例
 
 ```java
-UserBaseRestService ubrs = new UserBaseRestService();
+UserBaseRestService ubrs = new UserBaseRestServiceImpl();
 GetUserInfoRi input = new GetUserInfoRi(accessToken);
 ProApiResponse<GetUserInfoRo> resp = ubrs.getUserInfo(input);
 GetUserInfoRo data = resp.getData();
