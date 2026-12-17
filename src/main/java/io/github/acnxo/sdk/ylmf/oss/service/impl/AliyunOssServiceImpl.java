@@ -67,9 +67,9 @@ public class AliyunOssServiceImpl {
     public static @NonNull ProApiResponse<UploadLocalFileRo> executeHttpPut(String url, Map<String, String> headers, byte[] content){
         logger.info("URL {}", StringUtil.maskToken(url, url.length()-36, url.length()-7));
         AliOssApiResponse<UploadFileRo> result = putUploadFileRest(url, headers, content);
-        Map<String, String> headersMap = result.getHeaders();
-        String etag = stripQuotes(result.getHeaders().get(E_TAG));
-        String requestId = result.getHeaders().get(X_OSS_REQUEST_ID);
+        Map<String, String> headersMap = result.getHeader();
+        String etag = stripQuotes(result.getHeader().get(E_TAG));
+        String requestId = result.getHeader().get(X_OSS_REQUEST_ID);
         logger.info("以下是接口响应头:");
         for (String header : headersMap.keySet()) {
             logger.info("{}: {}", header, headersMap.get(header));
@@ -163,12 +163,12 @@ public class AliyunOssServiceImpl {
     }
 
 
-    public static AliOssHttpResponse putSingleDirectUploadRequest(String url, Map<String, String> headers, byte[] content) {
+    public static AliOssHttpResponse putSingleDirectUploadRequest(String url, Map<String, String> header, byte[] content) {
         HRequest request = HRequest.builder()
                 .httpVersion(java.net.http.HttpClient.Version.HTTP_2)
                 .method(PUT)
                 .url(url)
-                .headers(headers)
+                .header(header)
                 // 原始字节请求体（autil-core 1.3.1-SNAPSHOT+ bodyBytes）：二进制保真，
                 // 修复 String body（UTF-8 编码）导致的 InvalidSha1
                 .bodyBytes(content)
@@ -179,7 +179,7 @@ public class AliyunOssServiceImpl {
         int status = response.getStatusCode();
         String responseBody = response.getBody();
         Map<String, List<String>> responseHeaders = response.getHeaders();
-        for (String key : headers.keySet()) {
+        for (String key : header.keySet()) {
             System.out.println(key + ": " + responseHeaders.get(key));
         }
         return new AliOssHttpResponse(status, null, responseBody);
@@ -189,18 +189,18 @@ public class AliyunOssServiceImpl {
      *    上传结果转换
      *
      * @param url
-     * @param headers
+     * @param header
      * @param content
      * @return
      */
-    public static AliOssApiResponse<UploadFileRo> putUploadFileRest(String url, Map<String, String> headers, byte[] content) {
-        AliOssHttpResponse result = putSingleDirectUploadRequest(url, headers, content);
+    public static AliOssApiResponse<UploadFileRo> putUploadFileRest(String url, Map<String, String> header, byte[] content) {
+        AliOssHttpResponse result = putSingleDirectUploadRequest(url, header, content);
         if (AliOssHttpResponse.isSuccess(result) && AliOssHttpResponse.hasData(result)) {
             // 与 SDK 侧一致：打印回调响应体
             TypeReference<AliOssApiResponse<UploadFileRo>> typeReference = new TypeReference<>() {};
             AliOssApiResponse<UploadFileRo> response = JSONUtil.deserialize(result.getBody(), typeReference.getType(), JSONConfig.builder().build());
             response.setStatusCode(result.getStatusCode());
-            response.setHeaders(new HashMap<>());
+            response.setHeader(result.getHeader());
             return response;
         } else if (AliOssHttpResponse.isError(result)) {
             logger.error("BaseHTTP 请求异常: {}", result.getBody());
