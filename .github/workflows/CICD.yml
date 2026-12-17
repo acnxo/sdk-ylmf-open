@@ -57,7 +57,20 @@ jobs:
         with:
           java-version: ${{ matrix.java-version }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: CacheMavenRepository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          # 使用带版本前缀的独立 key：setup-java 自带缓存命中主 key 后不再更新，
+          # 容易固化“缺少 surefire 等测试期插件”的不完整缓存。
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}-warm-v1
+          restore-keys: |
+            maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}-
+            maven-${{ runner.os }}-
+
+      - name: WarmMavenCache
+        run: mvn -B test -DskipTests --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
 
       - name: CompileSource
         run: mvn -B compile --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
@@ -83,7 +96,15 @@ jobs:
         with:
           java-version: ${{ matrix.java-version }}
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: CacheMavenRepository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}-warm-v1
+          restore-keys: |
+            maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}-
+            maven-${{ runner.os }}-
 
       - name: RunUnitTests
         run: mvn -B test --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
@@ -115,7 +136,15 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: CacheMavenRepository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}-warm-v1
+          restore-keys: |
+            maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}-
+            maven-${{ runner.os }}-
 
       - name: RunSpotBugsAnalysis
         run: mvn -B spotbugs:check --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
@@ -145,7 +174,15 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: 'maven'
+
+      - name: CacheMavenRepository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}-warm-v1
+          restore-keys: |
+            maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}-
+            maven-${{ runner.os }}-
 
       - name: PackageArtifacts
         run: mvn -B package -DskipTests --no-transfer-progress -Dmaven.wagon.http.retryHandler.count=1 -Daether.connector.http.retryHandler.count=1
