@@ -6,7 +6,7 @@ package io.github.acnxo.sdk.ylmf.open;
  * <p>作为 SDK 的基础入口，后续 SDK 客户端能力（如认证、文件操作等）均以
  * {@code io.github.acnxo.sdk.ylmf.open} 为根包进行扩展。</p>
  *
- * @author acnxo
+ * @author CNXNC
  * @since 0.0.1
  */
 public final class YlmfOpenClient {

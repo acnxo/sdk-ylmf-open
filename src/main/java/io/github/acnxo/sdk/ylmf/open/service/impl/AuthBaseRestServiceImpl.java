@@ -215,13 +215,13 @@ public class AuthBaseRestServiceImpl implements AuthBaseRestService {
      */
     @Deprecated
     public static YlmfToken refreshToken(String oldRefreshToken) {
-        Map<String, String> headers = new HashMap<>();
-        headers.put("content-type", "application/x-www-form-urlencoded");
+        Map<String, String> header = new HashMap<>();
+        header.put("content-type", "application/x-www-form-urlencoded");
         String bodyText = "refresh_token=" + oldRefreshToken;
         HRequest request = HRequest.builder()
                 .httpVersion(HttpClient.Version.HTTP_2)
                 .method(HTTPConst.POST).url(YlmfEndpoint.URL_OPEN_REFRESH_TOKEN)
-                .headers(headers)
+                .header(header)
                 .body(bodyText)
                 .connectTimeout(10000)
                 .build();

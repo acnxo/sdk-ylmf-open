@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 /**
  * CallbackVar
  *
- * @Author: ACANX
+ * @author CNXNC
  * @CreatedAt: 2025-06-12
  */
 @JsonPropertyOrder({"bucket", "object", "size", "sha1", "pickCode", "userId", "behaviorType", "source", "target", "taskUid"})
