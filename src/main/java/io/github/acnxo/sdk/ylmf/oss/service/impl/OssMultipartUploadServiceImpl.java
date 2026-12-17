@@ -330,26 +330,26 @@ public class OssMultipartUploadServiceImpl implements OssUploadService {
      * @param url         完整请求 URL（含 query）
      * @param resourcePath 签名资源路径（"/" + bucket + "/" + object，未编码）
      * @param queryParams 签名查询参数（参与 CanonicalQueryString，字典序）
-     * @param headers     请求头（含 x-oss-* 系列）
+     * @param header     请求头（含 x-oss-* 系列）
      * @param in         上传上下文（取签名凭证）
      * @param body        请求体（可 null）
      * @return 响应
      * @throws IOException 网络/IO 异常
      */
     private HResponse send(String method, String url, String resourcePath, Map<String, String> queryParams,
-                           Map<String, String> headers, OssUploadRestIn in, byte[] body) throws IOException {
+                           Map<String, String> header, OssUploadRestIn in, byte[] body) throws IOException {
         String authorization = OssV4SignUtil.buildAuthorization(
                 in.getAccessKeyId(),
                 in.getAccessKeySecret(),
                 in.getRegion(),
-                headers.get("x-oss-date"), method, resourcePath, queryParams, headers, null);
-        headers.put("Authorization", authorization);
+                header.get("x-oss-date"), method, resourcePath, queryParams, header, null);
+        header.put("Authorization", authorization);
 
         HRequest.Builder requestBuilder = HRequest.builder()
                 .httpVersion(java.net.http.HttpClient.Version.HTTP_2)
                 .method(method)
                 .url(url)
-                .headers(headers)
+                .header(header)
                 .readTimeout(AUTIL_READ_TIMEOUT_MILLIS);
         if (body != null) {
             requestBuilder.bodyBytes(body);

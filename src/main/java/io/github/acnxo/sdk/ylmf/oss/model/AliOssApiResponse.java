@@ -10,7 +10,8 @@ import java.util.Map;
  */
 public class AliOssApiResponse<T> {
     private Integer _statusCode;
-    private Map<String, String> _headers;
+    private Map<String, String> _header;
+//    private Map<String, String> _headers;
 
     private Boolean state;
 
@@ -85,13 +86,13 @@ public class AliOssApiResponse<T> {
         this._statusCode = statusCode;
     }
 
-    public void setHeaders(Map<String, String> _headers) {
-        this._headers = _headers;
+    public void setHeader(Map<String, String> _headers) {
+        this._header = _headers;
     }
 
 
-    public Map<String, String> getHeaders() {
-        return _headers;
+    public Map<String, String> getHeader() {
+        return _header;
     }
 
     public  static  boolean  isOK(AliOssApiResponse<?> resp){

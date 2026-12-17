@@ -13,7 +13,7 @@ import java.text.NumberFormat;
  * SDK 侧 {@code ProgressListener} 实现已移除，仅消费 {@code CountingInputStream}
  * 的字节计数回调，1s 节流与进度条输出。</p>
  *
- * @Author: ACANX
+ * @author CNXNC
  * @CreatedAt: 2025-06-12
  */
 public class ConsoleProgressListener implements ProgressCallback {

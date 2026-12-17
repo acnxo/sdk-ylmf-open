@@ -22,13 +22,13 @@ public class YlmfHttpClient {
     private static final Logger logger = LoggerFactory.getLogger(YlmfHttpClient.class);
 
 
-    public static String requestYlmf(String method, String url, Map<String, String> params, Map<String, String> headers, String body) {
+    public static String requestYlmf(String method, String url, Map<String, String> params, Map<String, String> header, String body) {
         HRequest request = HRequest.builder()
                 .httpVersion(HttpClient.Version.HTTP_2)
                 .url(url)
                 .params(params)
                 .method(method)
-                .headers(headers)
+                .header(header)
                 .body(body)
                 .connectTimeout(350000)
                 .readTimeout(35000)

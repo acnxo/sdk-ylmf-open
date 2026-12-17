@@ -6,7 +6,7 @@
 
     <groupId>io.github.acnxo</groupId>
     <artifactId>sdk-ylmf-open</artifactId>
-    <version>0.0.7</version>
+    <version>0.0.8</version>
     <packaging>jar</packaging>
 
     <name>sdk-ylmf-open</name>
@@ -37,9 +37,9 @@
         <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
       
         <!-- 依赖版本统一管理 -->
-        <autil.version>1.3.1</autil.version>
-        <json-core.version>1.3.1</json-core.version>
-        <json-jackson.version>1.3.1</json-jackson.version>
+        <autil.version>1.3.2</autil.version>
+        <json-core.version>1.3.2</json-core.version>
+        <json-jackson.version>1.3.2</json-jackson.version>
         <jackson3.version>3.3.0</jackson3.version>
         <jackson-annotations.version>2.23</jackson-annotations.version>
         <jspecify.version>1.0.1</jspecify.version>

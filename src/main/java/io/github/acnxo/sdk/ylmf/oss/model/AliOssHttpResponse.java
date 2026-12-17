@@ -12,10 +12,19 @@ import java.util.Map;
 public class AliOssHttpResponse {
 
     private Integer statusCode;
-
+    private  Map<String, String> header;
     private  Map<String, List<String>> headers;
 
     private String body;
+
+    public static AliOssHttpResponse of(Integer statusCode, Map<String, String> header, String body) {
+        AliOssHttpResponse response = new AliOssHttpResponse(statusCode, null, body);
+        response.setHeader(header);
+//        this.statusCode = statusCode;
+//        this.header = header;
+//        this.body = body;
+        return response;
+    }
 
     public AliOssHttpResponse(Integer statusCode, Map<String, List<String>> headers, String body) {
         this.statusCode = statusCode;
@@ -48,4 +57,11 @@ public class AliOssHttpResponse {
         return (responseBody != null && !responseBody.isEmpty());
     }
 
+    public Map<String, String> getHeader() {
+        return header;
+    }
+
+    public void setHeader(Map<String, String> header) {
+        this.header = header;
+    }
 }
